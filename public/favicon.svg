@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#0E172A" />
+      <stop offset="100%" stop-color="#050814" />
+    </radialGradient>
+
+    <!-- Cyan Glow Gradient (Satellite Calibration) -->
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="100%" stop-color="#0084FF" />
+    </linearGradient>
+
+    <!-- Fire Glow Gradient (MODIS/VIIRS Hotspots) -->
+    <linearGradient id="fireGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF5A15" />
+      <stop offset="70%" stop-color="#FF2E93" />
+      <stop offset="100%" stop-color="#FF8C00" />
+    </linearGradient>
+
+    <!-- Shield Border Gradient (Rakshak Protection) -->
+    <linearGradient id="shieldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C00" />
+      <stop offset="50%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#FF4500" />
+    </linearGradient>
+
+    <!-- Glow Filter for Fire and Satellites -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <style>
+      /* Smooth pulsing effect for the biomass fire hotspot core */
+      @keyframes pulse-fire {
+        0%, 100% {
+          transform: scale(0.96);
+          opacity: 0.9;
+        }
+        50% {
+          transform: scale(1.04);
+          opacity: 1.0;
+        }
+      }
+      .fire-hotspot {
+        transform-origin: 256px 310px;
+        animation: pulse-fire 3s ease-in-out infinite;
+      }
+
+      /* Slow, premium rotation of the telemetry/scanning dash ring */
+      @keyframes telemetry-rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .telemetry-orbit {
+        transform-origin: 256px 256px;
+        animation: telemetry-rotate 40s linear infinite;
+      }
+
+      /* Rotating radar reticle to represent ground-to-satellite calibration */
+      @keyframes reticle-rotate {
+        from {
+          transform: rotate(360deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+      .calibration-reticle {
+        transform-origin: 256px 280px;
+        animation: reticle-rotate 25s linear infinite;
+      }
+
+      /* Subtle hovering animation for the Sentinel-5P satellite */
+      @keyframes sat-hover {
+        0%, 100% {
+          transform: translate(420px, 180px) translate(0px, 0px);
+        }
+        50% {
+          transform: translate(420px, 180px) translate(-4px, -6px);
+        }
+      }
+      .satellite-node {
+        animation: sat-hover 5s ease-in-out infinite;
+      }
+
+      /* Pulse animation for the satellite instrument sensor */
+      @keyframes sensor-glow {
+        0%, 100% {
+          fill: #FF8C00;
+          r: 5px;
+        }
+        50% {
+          fill: #00F5FF;
+          r: 6.5px;
+        }
+      }
+      .sensor-active {
+        animation: sensor-glow 2s ease-in-out infinite;
+      }
+
+      /* Dynamic scanning wave propagating from the satellite */
+      @keyframes scan-wave {
+        0% {
+          r: 10px;
+          opacity: 0.8;
+        }
+        100% {
+          r: 90px;
+          opacity: 0;
+        }
+      }
+      .calibration-wave {
+        transform-origin: 256px 280px;
+        animation: scan-wave 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+    </style>
+  </defs>
+
+  <!-- Solid dark circular backplate for cross-theme high visibility -->
+  <circle cx="256" cy="256" r="236" fill="url(#bgGradient)" stroke="#1E293B" stroke-width="10" />
+
+  <!-- Outer Satellite Scanning/Telemetry Orbit -->
+  <circle class="telemetry-orbit" cx="256" cy="256" r="216" stroke="url(#cyanGlow)" stroke-width="12" stroke-dasharray="12 16" opacity="0.8" />
+  
+  <!-- Outer glowing rings representing satellite data buffers -->
+  <circle cx="256" cy="256" r="186" stroke="#00F5FF" stroke-width="2" opacity="0.3" />
+
+  <!-- The Rakshak (Protector) Shield Layer -->
+  <path d="M 256 90 C 370 130 380 220 380 300 C 380 400 256 450 256 450 C 256 450 132 400 132 300 C 132 230 142 130 256 90 Z" 
+        fill="#0A0F1D" 
+        stroke="url(#shieldBorder)" 
+        stroke-width="22" 
+        stroke-linejoin="round" />
+
+  <!-- Calibration Grid / Target Reticle representing Spatial Ground-Satellite Calibration -->
+  <line x1="256" y1="120" x2="256" y2="420" stroke="#00F5FF" stroke-width="4" stroke-dasharray="10 8" opacity="0.5" />
+  <line x1="160" y1="280" x2="352" y2="280" stroke="#00F5FF" stroke-width="4" stroke-dasharray="10 8" opacity="0.5" />
+  <circle class="calibration-reticle" cx="256" cy="280" r="76" stroke="url(#cyanGlow)" stroke-width="4" stroke-dasharray="8 6" fill="none" opacity="0.75" />
+
+  <!-- Dynamic Calibration wave propagating from the center radar -->
+  <circle class="calibration-wave" cx="256" cy="280" r="10" stroke="#00F5FF" stroke-width="2" fill="none" opacity="0" />
+
+  <!-- Tilted Sentinel-5P / INSAT-3D Orbital Path -->
+  <ellipse cx="256" cy="256" rx="240" ry="70" stroke="url(#cyanGlow)" stroke-width="8" fill="none" transform="rotate(-30 256 256)" stroke-dasharray="120 40 40 40" opacity="0.9" />
+  
+  <!-- Satellite Symbol traversing the orbit with a hovering motion class -->
+  <g class="satellite-node">
+    <!-- Satellite Body -->
+    <rect x="-16" y="-10" width="32" height="20" rx="3" fill="#00F5FF" stroke="#FFFFFF" stroke-width="2" />
+    <!-- Solar Panels -->
+    <rect x="-42" y="-5" width="22" height="10" rx="1" fill="#1E293B" stroke="#00F5FF" stroke-width="2" />
+    <rect x="20" y="-5" width="22" height="10" rx="1" fill="#1E293B" stroke="#00F5FF" stroke-width="2" />
+    <!-- Instrument Sensor -->
+    <circle class="sensor-active" cx="0" cy="14" r="5" fill="#FF8C00" />
+    <line x1="0" y1="10" x2="0" y2="14" stroke="#FF8C00" stroke-width="2" />
+  </g>
+
+  <!-- Glowing Fire Hotspot Core (MODIS/VIIRS Biomass burning & HCHO densities) -->
+  <g class="fire-hotspot" filter="url(#glow)">
+    <!-- Outer flame -->
+    <path d="M 256 200 C 295 235 315 270 315 310 C 315 345 288 370 256 370 C 224 370 197 345 197 310 C 197 270 217 235 256 200 Z" fill="url(#fireGlow)" />
+    <!-- Inner hot white core -->
+    <path d="M 256 245 C 278 270 288 290 288 315 C 288 332 273 345 256 345 C 239 345 224 332 224 315 C 224 290 234 270 256 245 Z" fill="#FFFFFF" opacity="0.95" />
+  </g>
+</svg>

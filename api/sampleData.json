@@ -1,0 +1,190 @@
+{
+  "cities": [
+    {
+      "id": "delhi",
+      "name": "Delhi (NCR)",
+      "lat": 28.6139,
+      "lng": 77.2090,
+      "aqi": 412,
+      "hcho": 38.5,
+      "risk": "Critical",
+      "confidence": 94,
+      "cause": "Stubble burning residues combined with vehicular density and industrial brick kilns.",
+      "action": "Enforce immediate ban on diesel generators, halt construction, activate mechanical road sweeping, and deploy mist-cannons."
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "lat": 19.0760,
+      "lng": 72.8777,
+      "aqi": 182,
+      "hcho": 15.4,
+      "risk": "Moderate",
+      "confidence": 87,
+      "cause": "Marine port emissions, coastal humidity trapping, and Chembur petrochemical refining belt.",
+      "action": "Initiate cargo truck routing bypass, enforce sulfur emission limits at docks, and monitor chemical storage vents."
+    },
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru",
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "aqi": 78,
+      "hcho": 6.2,
+      "risk": "Low",
+      "confidence": 91,
+      "cause": "Localized construction dust and vehicular congestion in transit corridors.",
+      "action": "Optimize traffic signal timings via AI, inspect commercial diesel generators, and mandate green construction covers."
+    },
+    {
+      "id": "kolkata",
+      "name": "Kolkata",
+      "lat": 22.5726,
+      "lng": 88.3639,
+      "aqi": 290,
+      "hcho": 22.1,
+      "risk": "High",
+      "confidence": 89,
+      "cause": "Coal-based power generation stations and legacy vehicle emissions under temperature inversion.",
+      "action": "Impose strict emissions audits on nearby power plants and restrict commercial vehicles older than 15 years."
+    },
+    {
+      "id": "chennai",
+      "name": "Chennai",
+      "lat": 13.0827,
+      "lng": 80.2707,
+      "aqi": 95,
+      "hcho": 8.0,
+      "risk": "Low",
+      "confidence": 88,
+      "cause": "Port logistics transit and thermal power stations under sea-breeze dispersion.",
+      "action": "Monitor coal handling terminals and install real-time volatile organic compound (VOC) sniffers."
+    },
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "lat": 26.9124,
+      "lng": 75.7873,
+      "aqi": 210,
+      "hcho": 14.8,
+      "risk": "Moderate",
+      "confidence": 85,
+      "cause": "Arid dust suspension, sandstone processing units, and tourism transport emissions.",
+      "action": "Deploy water sprinklers on high-dust highways and mandate dust collection systems in stone cutting units."
+    },
+    {
+      "id": "ahmedabad",
+      "name": "Ahmedabad",
+      "lat": 23.0225,
+      "lng": 72.5714,
+      "aqi": 340,
+      "hcho": 31.2,
+      "risk": "High",
+      "confidence": 92,
+      "cause": "Vatva and Naroda chemical manufacturing cluster solvents and industrial boilers.",
+      "action": "Enforce scrubbers in chemical processing plants, restrict coal-powered boilers, and inspect VOC storage units."
+    },
+    {
+      "id": "lucknow",
+      "name": "Lucknow",
+      "lat": 26.8467,
+      "lng": 80.9462,
+      "aqi": 325,
+      "hcho": 26.7,
+      "risk": "High",
+      "confidence": 90,
+      "cause": "Talkatora industrial area metal casting furnaces and heavy diesel transit vehicles.",
+      "action": "Divert heavy highway traffic around city bypasses and perform night audits on metallurgical units."
+    },
+    {
+      "id": "patna",
+      "name": "Patna",
+      "lat": 25.5941,
+      "lng": 85.1376,
+      "aqi": 395,
+      "hcho": 34.0,
+      "risk": "Critical",
+      "confidence": 93,
+      "cause": "Danapur brick kiln belt, dry alluvial soil suspension, and municipal biomass burning.",
+      "action": "Mandate zig-zag technology upgrade for all brick kilns, ban solid waste burning, and perform intensive mist spraying."
+    },
+    {
+      "id": "hyderabad",
+      "name": "Hyderabad",
+      "lat": 17.3850,
+      "lng": 78.4867,
+      "aqi": 145,
+      "hcho": 11.3,
+      "risk": "Moderate",
+      "confidence": 89,
+      "cause": "Pharmaceutical formulation cluster emissions in Jeedimetla and vehicular exhaust.",
+      "action": "Enforce strict leak detection and repair (LDAR) in pharma units and expand electric bus routes."
+    }
+  ],
+  "hotspots": [
+    {
+      "region": "Delhi NCR - Bawana Industrial Area",
+      "city": "Delhi (NCR)",
+      "aqi": 450,
+      "hcho": 42.1,
+      "risk": "Critical",
+      "confidence": 96,
+      "action": "Shut down non-compliant plastic recycling units and deploy permanent drone surveillance."
+    },
+    {
+      "region": "Patna - Danapur Brick Kiln Belt",
+      "city": "Patna",
+      "aqi": 410,
+      "hcho": 35.2,
+      "risk": "Critical",
+      "confidence": 93,
+      "action": "Halt operations of non-certified traditional kilns and enforce dust barrier netting."
+    },
+    {
+      "region": "Ahmedabad - Vatva Industrial Area",
+      "city": "Ahmedabad",
+      "aqi": 385,
+      "hcho": 34.5,
+      "risk": "Critical",
+      "confidence": 94,
+      "action": "Execute sudden VOC sniffer sweeps and restrict solvent distillation units."
+    },
+    {
+      "region": "Lucknow - Talkatora Foundry Zone",
+      "city": "Lucknow",
+      "aqi": 345,
+      "hcho": 28.9,
+      "risk": "High",
+      "confidence": 91,
+      "action": "Mandate induction-furnace upgrades and enforce carbon filtration hoods."
+    },
+    {
+      "region": "Mumbai - Chembur Refinery Corridor",
+      "city": "Mumbai",
+      "aqi": 295,
+      "hcho": 26.2,
+      "risk": "High",
+      "confidence": 89,
+      "action": "Audit steam-cracker flare stacks and install additional fenceline air monitors."
+    }
+  ],
+  "validationMetrics": {
+    "mae": 11.45,
+    "rmse": 15.62,
+    "correlation": 0.912,
+    "hotspotAccuracy": 94.8,
+    "avgConfidence": 91.2,
+    "comparisonData": [
+      { "name": "Delhi", "ground": 412, "predicted": 402 },
+      { "name": "Patna", "ground": 395, "predicted": 388 },
+      { "name": "Ahmd", "ground": 340, "predicted": 352 },
+      { "name": "Lko", "ground": 325, "predicted": 315 },
+      { "name": "Kol", "ground": 290, "predicted": 302 },
+      { "name": "Jaipur", "ground": 210, "predicted": 198 },
+      { "name": "Mum", "ground": 182, "predicted": 190 },
+      { "name": "Hyd", "ground": 145, "predicted": 152 },
+      { "name": "Chen", "ground": 95, "predicted": 90 },
+      { "name": "Blru", "ground": 78, "predicted": 84 }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Solid dark circular backplate to guarantee sharp visibility in both Light and Dark browser themes -->
+  <circle cx="256" cy="256" r="236" fill="#0A0E1A" stroke="#06B6D4" stroke-width="32" />
+  
+  <!-- Thick, high-contrast shield representing the Rakshak (Protector) layer -->
+  <path d="M 160 170 C 160 170 256 130 256 130 C 256 130 352 170 352 170 C 352 265 256 360 256 360 C 256 360 160 265 160 170 Z" fill="#111B30" stroke="#F97316" stroke-width="36" stroke-linejoin="round" />
+  
+  <!-- Massive bright core node representing Satellite Telemetry / AI calibration -->
+  <circle cx="256" cy="235" r="54" fill="#06B6D4" />
+</svg>
