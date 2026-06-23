@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "name": "aerorakshak-ai",
   "rewrites": [
     {
       "source": "/api/(.*)",
