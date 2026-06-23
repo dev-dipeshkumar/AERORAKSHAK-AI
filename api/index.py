@@ -1,24 +1,11 @@
 import os
 import json
-import joblib
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dispersion import get_all_plumes
 
 app = Flask(__name__)
 CORS(app)  # Enables cross-origin requests from the React frontend
-
-# Load the trained RandomForest model
-MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'model.joblib')
-ml_model = None
-if os.path.exists(MODEL_PATH):
-    try:
-        ml_model = joblib.load(MODEL_PATH)
-        print("Loaded RandomForest model successfully.")
-    except Exception as e:
-        print(f"Error loading model: {e}")
-else:
-    print("Warning: model.joblib not found. Fallback calibration formula will be used.")
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sampleData.json')
 
@@ -72,23 +59,18 @@ def predict():
         wind = float(req_data.get('wind_speed', 12.0))
         prev_aqi = float(req_data.get('previous_aqi', 240.0))
         
-        # ML Inference if model is available, otherwise fallback
-        if ml_model is not None:
-            features = [[hcho, no2, co, so2, o3, temp, humidity, wind, prev_aqi]]
-            predicted_aqi = int(ml_model.predict(features)[0])
-        else:
-            # Deterministic calibration formula
-            predicted_aqi = int(
-                (prev_aqi * 0.4) + 
-                (hcho * 3.5) + 
-                (no2 * 2.8) + 
-                (co * 42.0) + 
-                (so2 * 1.8) + 
-                (o3 * 1.2) + 
-                (temp * 0.35) - 
-                (wind * 1.2) + 
-                (humidity * 0.1)
-            )
+        # Deterministic calibration formula
+        predicted_aqi = int(
+            (prev_aqi * 0.4) + 
+            (hcho * 3.5) + 
+            (no2 * 2.8) + 
+            (co * 42.0) + 
+            (so2 * 1.8) + 
+            (o3 * 1.2) + 
+            (temp * 0.35) - 
+            (wind * 1.2) + 
+            (humidity * 0.1)
+        )
         
         # Constrain AQI to realistic national parameters (0-500 scale)
         predicted_aqi = max(0, min(500, predicted_aqi))
